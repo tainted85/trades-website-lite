@@ -1,0 +1,33 @@
+---
+// The work ute. Its paint, stripe, sign and load all come from your settings.
+import { site } from '../site.config.mjs';
+const sign = site.signName || site.name;
+const size = Math.min(50, Math.floor(285 / (sign.length * 0.44)));
+---
+<svg class="ute" viewBox="0 0 640 330" role="img" aria-label={`Drawing of a work ute with ${sign} painted on the side`}>
+  <ellipse cx="322" cy="300" rx="292" ry="10" fill="#000" opacity=".14" />
+  {site.load === 'pipes' && (
+    <g fill="none" stroke-linecap="round">
+      <path d="M64 92H470" stroke="#fff" stroke-width="13" /><path d="M46 108H486" stroke="#D5DEDD" stroke-width="13" />
+      <circle cx="64" cy="92" r="3" stroke="var(--ink)" stroke-width="3" /><circle cx="46" cy="108" r="3" stroke="var(--ink)" stroke-width="3" />
+    </g>
+  )}
+  {site.load === 'ladder' && (
+    <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">
+      <path d="M40 88H492M40 112H492" />
+      <path d="M72 88V112M112 88V112M152 88V112M192 88V112M232 88V112M272 88V112M312 88V112M352 88V112M392 88V112M432 88V112M470 88V112" stroke-width="5" />
+    </g>
+  )}
+  {site.load !== 'none' && (
+    <g stroke="var(--ink)" stroke-width="7"><path d="M84 116V160M322 116V160M70 119H470M448 119V132" fill="none" /></g>
+  )}
+  <path d="M36 158H348V250H36z" fill="var(--paint)" />
+  <path d="M348 250V126q0-10 10-10h82q12 0 19 10l34 46 74 14q23 5 23 28v36z" fill="var(--paint)" />
+  <path d="M370 134h60q8 0 13 7l24 34H370z" fill="#D9E8EA" /><path d="M384 134h18l-16 41h-16v-6z" fill="#fff" opacity=".6" />
+  <path d="M36 224H590V238H36z" fill="var(--stripe)" />
+  <path d="M348 158V250M478 184V224" stroke="var(--paint-dark)" stroke-width="3" /><path d="M440 192h22" stroke="var(--paint-dark)" stroke-width="5" stroke-linecap="round" />
+  <text x="192" y={190 + size / 3} text-anchor="middle" font-size={size} class="ute-sign">{sign}</text>
+  <path d="M572 194h16v16h-22z" fill="#FFF3CF" /><path d="M36 176h9v26h-9z" fill="#D8443A" />
+  <path d="M26 246H602V258H26z" fill="var(--ink)" />
+  {[134, 502].map((x) => (<g><circle cx={x} cy="256" r="46" fill="var(--paint-dark)" /><circle cx={x} cy="258" r="38" fill="var(--ink)" /><circle cx={x} cy="258" r="18" fill="#CBD5D5" /><circle cx={x} cy="258" r="5" fill="var(--ink)" /></g>))}
+</svg>

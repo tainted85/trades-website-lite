@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Ute from '../components/Ute.astro';
+import { site } from '../site.config.mjs';
+const tel = site.phone && 'tel:' + site.phone.replace(/[^\d+]/g, '');
+const mail = site.email && `mailto:${site.email}?subject=${encodeURIComponent('A job for ' + site.name)}`;
+---
+<Base title={`${site.name} | ${site.region}`} description={site.intro}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>{site.headline}</h1>
+        <p class="lead">{site.intro}</p>
+        <div class="row">
+          {tel && <a class="btn" href={tel}>Call {site.phone}</a>}
+          {mail && <a class:list={['btn', tel && 'ghost']} href={mail}>Email us</a>}
+        </div>
+      </div>
+      <Ute />
+    </div>
+    <div class="road" />
+  </section>
+
+  <section id="services" class="wrap">
+    <h2>What we do</h2>
+    <ul class="jobs">{site.services.map(([name, text]) => <li><strong>{name}</strong><span>{text}</span></li>)}</ul>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>How it goes</h2>
+      <ol class="steps">{site.steps.map(([t, b]) => <li><h3>{t}</h3><p>{b}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section id="areas" class="wrap split">
+    <div>
+      <h2>Where we work</h2>
+      <p>Based in {site.region}. If you are just outside these areas, ask anyway.</p>
+    </div>
+    <ul class="places">{site.areas.map((a) => <li>{a}</li>)}</ul>
+  </section>
+
+  <section class="wrap split">
+    <h2>Questions people ask</h2>
+    <div>{site.faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </section>
+
+  <div id="contact" class="contact">
+    <section class="wrap split">
+      <h2>Tell us about the job</h2>
+      <div>
+        {tel && <p class="lead"><a href={tel}>{site.phone}</a></p>}
+        {mail && <p class="lead"><a href={mail}>{site.email}</a></p>}
+        {site.hours && <p>{site.hours}</p>}
+      </div>
+    </section>
+  </div>
+</Base>

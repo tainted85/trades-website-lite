@@ -1,0 +1,60 @@
+---
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '../styles/site.css';
+import { site } from '../site.config.mjs';
+
+const { title, description, noindex = site.demo } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const tel = site.phone && 'tel:' + site.phone.replace(/[^\d+]/g, '');
+const c = site.colours;
+const vars = `--paint:${c.paint};--paint-dark:${c.paintDark};--stripe:${c.stripe};--ink:${c.ink};--paper:${c.paper}`;
+const business = {
+  '@context': 'https://schema.org', '@type': site.schemaType, name: site.name, url: site.url,
+  ...(site.phone && { telephone: site.phone }),
+  ...(site.email && { email: site.email }),
+  address: { '@type': 'PostalAddress', addressLocality: site.region, addressCountry: site.country },
+  areaServed: site.areas,
+};
+// "<" is escaped so text in the config can never close the script tag early.
+const json = JSON.stringify(business).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang={site.lang} style={vars}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content={c.paint} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" is:inline set:html={json} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the main content</a>
+    {site.demo && <p class="demo">Demo site for a made-up business.</p>}
+    <header class="top">
+      <div class="wrap top-row">
+        <a class="sign" href="/">{site.name}</a>
+        <nav aria-label="Main"><a href="/#services">Services</a><a href="/#areas">Areas</a><a href="/#contact">Contact</a></nav>
+        {tel && <a class="btn small" href={tel}>Call {site.phone}</a>}
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap foot">
+        <strong class="sign">{site.name}</strong>
+        <p>{[site.hours, site.licence, site.businessNumber].filter(Boolean).map((t) => <span>{t}</span>)}</p>
+      </div>
+    </footer>
+    <div class="thumb">
+      {tel && <a class="btn" href={tel}>Call</a>}
+      {site.email && <a class:list={['btn', tel && 'ghost']} href={`mailto:${site.email}`}>Email</a>}
+    </div>
+  </body>
+</html>
